@@ -1,0 +1,956 @@
+[
+  {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cases_run": 6,
+    "schema_pass_rate_pct": 100.0,
+    "avg_field_accuracy_pct": 100.0,
+    "avg_flag_recall_pct": 100.0,
+    "human_review_accuracy_pct": 100.0,
+    "avg_latency_ms": 7846,
+    "p95_latency_ms": 19219,
+    "total_cost_usd": 0.005951,
+    "cost_per_1000_leases_usd": 0.9918,
+    "case_results": [
+      {
+        "case_id": "01_standard_office",
+        "file_name": "01_standard_office_lease.pdf",
+        "category": "clean_with_table",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "Apex Tech Solutions LLC",
+            "actual": "Apex Tech Solutions LLC",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Harborview Commercial Properties LP",
+            "actual": "Harborview Commercial Properties LP",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 8500.0,
+            "actual": 8500.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-01-01",
+            "actual": "2026-01-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2030-12-31",
+            "actual": "2030-12-31",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 42500.0,
+            "actual": 42500.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 510000.0,
+            "actual": 510000.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 3.0,
+            "actual": 3.0,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": 5.0,
+            "actual": 5.0,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 19219,
+        "input_tokens": 2939,
+        "output_tokens": 1075,
+        "estimated_cost_usd": 0.000724,
+        "retries": 0
+      },
+      {
+        "case_id": "02_retail_high_risk",
+        "file_name": "02_retail_lease_uncapped_cam.pdf",
+        "category": "high_risk_clauses",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "BrewCraft Roasters Inc.",
+            "actual": "BrewCraft Roasters Inc.",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Meridian Retail Holdings LLC",
+            "actual": "Meridian Retail Holdings LLC",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 3200.0,
+            "actual": 3200.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-03-01",
+            "actual": "2026-03-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2029-02-28",
+            "actual": "2029-02-28",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 14400.0,
+            "actual": 14400.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 172800.0,
+            "actual": 172800.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 4.5,
+            "actual": 4.5,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 4656,
+        "input_tokens": 2626,
+        "output_tokens": 1049,
+        "estimated_cost_usd": 0.000682,
+        "retries": 0
+      },
+      {
+        "case_id": "03_warehouse_math_trap",
+        "file_name": "03_warehouse_lease_math_anomaly.pdf",
+        "category": "math_anomaly",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "SwiftLogix Distribution Corp.",
+            "actual": "SwiftLogix Distribution Corp.",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Heartland Industrial Partners LLC",
+            "actual": "Heartland Industrial Partners LLC",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 25000.0,
+            "actual": 25000.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-06-01",
+            "actual": "2026-06-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2031-05-31",
+            "actual": "2031-05-31",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 27500.0,
+            "actual": 27500.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 310000.0,
+            "actual": 310000.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 3.5,
+            "actual": 3.5,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": 6.0,
+            "actual": 6.0,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 5455,
+        "input_tokens": 2479,
+        "output_tokens": 1028,
+        "estimated_cost_usd": 0.000659,
+        "retries": 0
+      },
+      {
+        "case_id": "04_scanned_clinic_vision",
+        "file_name": "04_scanned_medical_clinic_lease.pdf",
+        "category": "scanned_vision",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "input_mode": "vision",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "ClearView Diagnostics Clinic PC",
+            "actual": "ClearView Diagnostics Clinic PC",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Bayside Medical Plaza LLC",
+            "actual": "Bayside Medical Plaza LLC",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 4800.0,
+            "actual": 4800.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-04-01",
+            "actual": "2026-04-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2031-03-31",
+            "actual": "2031-03-31",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 24000.0,
+            "actual": 24000.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 288000.0,
+            "actual": 288000.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 2.5,
+            "actual": 2.5,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": 4.0,
+            "actual": 4.0,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 6770,
+        "input_tokens": 4258,
+        "output_tokens": 991,
+        "estimated_cost_usd": 0.000822,
+        "retries": 0
+      },
+      {
+        "case_id": "05_real_indian_blank_template",
+        "file_name": "commercial-property-rental-agreement-format.pdf",
+        "category": "real_blank_template_5p",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "is_blank_template",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "field_name": "tenant_name",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 6115,
+        "input_tokens": 4084,
+        "output_tokens": 289,
+        "estimated_cost_usd": 0.000524,
+        "retries": 0
+      },
+      {
+        "case_id": "06_real_ou_hangar_27p",
+        "file_name": "SAMPLE Commercial Lease Agreement (Base Agreeement SM, LRG, CORP HANGAR FY24.pdf",
+        "category": "real_blank_template_27p",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "is_blank_template",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "tenant_name",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 4861,
+        "input_tokens": 23339,
+        "output_tokens": 516,
+        "estimated_cost_usd": 0.00254,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "cases_run": 6,
+    "schema_pass_rate_pct": 100.0,
+    "avg_field_accuracy_pct": 100.0,
+    "avg_flag_recall_pct": 100.0,
+    "human_review_accuracy_pct": 100.0,
+    "avg_latency_ms": 42902,
+    "p95_latency_ms": 50208,
+    "total_cost_usd": 0.025177,
+    "cost_per_1000_leases_usd": 4.1962,
+    "case_results": [
+      {
+        "case_id": "01_standard_office",
+        "file_name": "01_standard_office_lease.pdf",
+        "category": "clean_with_table",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "Apex Tech Solutions LLC",
+            "actual": "Apex Tech Solutions LLC",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Harborview Commercial Properties LP",
+            "actual": "Harborview Commercial Properties LP",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 8500.0,
+            "actual": 8500.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-01-01",
+            "actual": "2026-01-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2030-12-31",
+            "actual": "2030-12-31",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 42500.0,
+            "actual": 42500.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 510000.0,
+            "actual": 510000.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 3.0,
+            "actual": 3.0,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": 5.0,
+            "actual": 5.0,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 35776,
+        "input_tokens": 2939,
+        "output_tokens": 1018,
+        "estimated_cost_usd": 0.003427,
+        "retries": 0
+      },
+      {
+        "case_id": "02_retail_high_risk",
+        "file_name": "02_retail_lease_uncapped_cam.pdf",
+        "category": "high_risk_clauses",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "BrewCraft Roasters Inc.",
+            "actual": "BrewCraft Roasters Inc.",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Meridian Retail Holdings LLC",
+            "actual": "Meridian Retail Holdings LLC",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 3200.0,
+            "actual": 3200.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-03-01",
+            "actual": "2026-03-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2029-02-28",
+            "actual": "2029-02-28",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 14400.0,
+            "actual": 14400.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 172800.0,
+            "actual": 172800.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 4.5,
+            "actual": 4.5,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 42297,
+        "input_tokens": 2626,
+        "output_tokens": 1117,
+        "estimated_cost_usd": 0.00358,
+        "retries": 0
+      },
+      {
+        "case_id": "03_warehouse_math_trap",
+        "file_name": "03_warehouse_lease_math_anomaly.pdf",
+        "category": "math_anomaly",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "SwiftLogix Distribution Corp.",
+            "actual": "SwiftLogix Distribution Corp.",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Heartland Industrial Partners LLC",
+            "actual": "Heartland Industrial Partners LLC",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 25000.0,
+            "actual": 25000.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-06-01",
+            "actual": "2026-06-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2031-05-31",
+            "actual": "2031-05-31",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 27500.0,
+            "actual": 27500.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 310000.0,
+            "actual": 310000.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 3.5,
+            "actual": 3.5,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": 6.0,
+            "actual": 6.0,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 42219,
+        "input_tokens": 2479,
+        "output_tokens": 1133,
+        "estimated_cost_usd": 0.003576,
+        "retries": 0
+      },
+      {
+        "case_id": "04_scanned_clinic_vision",
+        "file_name": "04_scanned_medical_clinic_lease.pdf",
+        "category": "scanned_vision",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "input_mode": "vision",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "tenant_name",
+            "expected": "ClearView Diagnostics Clinic PC",
+            "actual": "ClearView Diagnostics Clinic PC",
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": "Bayside Medical Plaza LLC",
+            "actual": "Bayside Medical Plaza LLC",
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": 4800.0,
+            "actual": 4800.0,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": "2026-04-01",
+            "actual": "2026-04-01",
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": "2031-03-31",
+            "actual": "2031-03-31",
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": 24000.0,
+            "actual": 24000.0,
+            "matched": true
+          },
+          {
+            "field_name": "stated_annual_rent_usd",
+            "expected": 288000.0,
+            "actual": 288000.0,
+            "matched": true
+          },
+          {
+            "field_name": "annual_escalation_pct",
+            "expected": 2.5,
+            "actual": 2.5,
+            "matched": true
+          },
+          {
+            "field_name": "cam_cap_pct",
+            "expected": 4.0,
+            "actual": 4.0,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "is_blank_template",
+            "expected": false,
+            "actual": false,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 50208,
+        "input_tokens": 4258,
+        "output_tokens": 978,
+        "estimated_cost_usd": 0.003722,
+        "retries": 0
+      },
+      {
+        "case_id": "05_real_indian_blank_template",
+        "file_name": "commercial-property-rental-agreement-format.pdf",
+        "category": "real_blank_template_5p",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "is_blank_template",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "field_name": "tenant_name",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "landlord_name",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "commencement_date",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "expiration_date",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 40342,
+        "input_tokens": 4084,
+        "output_tokens": 290,
+        "estimated_cost_usd": 0.00195,
+        "retries": 0
+      },
+      {
+        "case_id": "06_real_ou_hangar_27p",
+        "file_name": "SAMPLE Commercial Lease Agreement (Base Agreeement SM, LRG, CORP HANGAR FY24.pdf",
+        "category": "real_blank_template_27p",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "input_mode": "markdown",
+        "schema_valid": true,
+        "error": null,
+        "field_accuracy_pct": 100.0,
+        "field_scores": [
+          {
+            "field_name": "is_blank_template",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "field_name": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "matched": true
+          },
+          {
+            "field_name": "tenant_name",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "leased_area_sqft",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          },
+          {
+            "field_name": "base_monthly_rent_usd",
+            "expected": null,
+            "actual": null,
+            "matched": true
+          }
+        ],
+        "flag_recall_pct": 100.0,
+        "human_review_correct": true,
+        "citations_ok": true,
+        "latency_ms": 46567,
+        "input_tokens": 23339,
+        "output_tokens": 768,
+        "estimated_cost_usd": 0.008922,
+        "retries": 0
+      }
+    ]
+  }
+]

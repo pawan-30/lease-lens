@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "lease-lens": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "C:/Users/chppw/Projects/lease-lens",
+        "run",
+        "lease-lens-mcp"
+      ]
+    }
+  }
+}

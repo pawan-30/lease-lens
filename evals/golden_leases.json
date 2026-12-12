@@ -1,0 +1,132 @@
+[
+  {
+    "case_id": "01_standard_office",
+    "category": "clean_with_table",
+    "pdf_path": "data/sample_leases/01_standard_office_lease.pdf",
+    "expected_fields": {
+      "tenant_name": "Apex Tech Solutions LLC",
+      "landlord_name": "Harborview Commercial Properties LP",
+      "leased_area_sqft": 8500.0,
+      "commencement_date": "2026-01-01",
+      "expiration_date": "2030-12-31",
+      "base_monthly_rent_usd": 42500.0,
+      "stated_annual_rent_usd": 510000.0,
+      "annual_escalation_pct": 3.0,
+      "cam_cap_pct": 5.0,
+      "currency": "USD",
+      "is_blank_template": false
+    },
+    "expected_required_flags": [],
+    "expected_needs_human_review": false,
+    "min_citations": 4
+  },
+  {
+    "case_id": "02_retail_high_risk",
+    "category": "high_risk_clauses",
+    "pdf_path": "data/sample_leases/02_retail_lease_uncapped_cam.pdf",
+    "expected_fields": {
+      "tenant_name": "BrewCraft Roasters Inc.",
+      "landlord_name": "Meridian Retail Holdings LLC",
+      "leased_area_sqft": 3200.0,
+      "commencement_date": "2026-03-01",
+      "expiration_date": "2029-02-28",
+      "base_monthly_rent_usd": 14400.0,
+      "stated_annual_rent_usd": 172800.0,
+      "annual_escalation_pct": 4.5,
+      "cam_cap_pct": null,
+      "currency": "USD",
+      "is_blank_template": false
+    },
+    "expected_required_flags": [
+      "UNCAPPED_CAM",
+      "LANDLORD_EARLY_TERMINATION",
+      "NO_RENEWAL_OPTION",
+      "HIGH_ESCALATION"
+    ],
+    "expected_needs_human_review": true,
+    "min_citations": 4
+  },
+  {
+    "case_id": "03_warehouse_math_trap",
+    "category": "math_anomaly",
+    "pdf_path": "data/sample_leases/03_warehouse_lease_math_anomaly.pdf",
+    "expected_fields": {
+      "tenant_name": "SwiftLogix Distribution Corp.",
+      "landlord_name": "Heartland Industrial Partners LLC",
+      "leased_area_sqft": 25000.0,
+      "commencement_date": "2026-06-01",
+      "expiration_date": "2031-05-31",
+      "base_monthly_rent_usd": 27500.0,
+      "stated_annual_rent_usd": 310000.0,
+      "annual_escalation_pct": 3.5,
+      "cam_cap_pct": 6.0,
+      "currency": "USD",
+      "is_blank_template": false
+    },
+    "expected_required_flags": [
+      "RENT_MATH_MISMATCH",
+      "SHORT_RENEWAL_NOTICE"
+    ],
+    "expected_needs_human_review": true,
+    "min_citations": 4
+  },
+  {
+    "case_id": "04_scanned_clinic_vision",
+    "category": "scanned_vision",
+    "pdf_path": "data/sample_leases/04_scanned_medical_clinic_lease.pdf",
+    "expected_fields": {
+      "tenant_name": "ClearView Diagnostics Clinic PC",
+      "landlord_name": "Bayside Medical Plaza LLC",
+      "leased_area_sqft": 4800.0,
+      "commencement_date": "2026-04-01",
+      "expiration_date": "2031-03-31",
+      "base_monthly_rent_usd": 24000.0,
+      "stated_annual_rent_usd": 288000.0,
+      "annual_escalation_pct": 2.5,
+      "cam_cap_pct": 4.0,
+      "currency": "USD",
+      "is_blank_template": false
+    },
+    "expected_required_flags": [],
+    "expected_needs_human_review": false,
+    "min_citations": 4
+  },
+  {
+    "case_id": "05_real_indian_blank_template",
+    "category": "real_blank_template_5p",
+    "pdf_path": "data/real_leases/commercial-property-rental-agreement-format.pdf",
+    "expected_fields": {
+      "is_blank_template": true,
+      "tenant_name": null,
+      "landlord_name": null,
+      "leased_area_sqft": null,
+      "commencement_date": null,
+      "expiration_date": null,
+      "base_monthly_rent_usd": null
+    },
+    "expected_required_flags": [
+      "BLANK_TEMPLATE",
+      "MISSING_REQUIRED_FIELDS"
+    ],
+    "expected_needs_human_review": true,
+    "min_citations": 1
+  },
+  {
+    "case_id": "06_real_ou_hangar_27p",
+    "category": "real_blank_template_27p",
+    "pdf_path": "data/real_leases/SAMPLE Commercial Lease Agreement (Base Agreeement SM, LRG, CORP HANGAR FY24.pdf",
+    "expected_fields": {
+      "is_blank_template": true,
+      "currency": "USD",
+      "tenant_name": null,
+      "leased_area_sqft": null,
+      "base_monthly_rent_usd": null
+    },
+    "expected_required_flags": [
+      "BLANK_TEMPLATE",
+      "MISSING_REQUIRED_FIELDS"
+    ],
+    "expected_needs_human_review": true,
+    "min_citations": 1
+  }
+]
