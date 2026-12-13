@@ -20,7 +20,7 @@ COPY data/sample_leases/ ./data/sample_leases/
 COPY data/real_leases/ ./data/real_leases/
 COPY --from=frontend-builder /frontend/dist ./frontend/dist
 
-RUN useradd -m -u 10001 appuser && mkdir -p /app/data && chown -R appuser:appuser /app
+RUN useradd -m -u 1000 appuser && mkdir -p /app/data && chown -R appuser:appuser /app && chmod -R a+rwX /app/data
 USER appuser
 
 ENV LLM_PROVIDER=mock

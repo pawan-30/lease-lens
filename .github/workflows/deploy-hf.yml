@@ -1,0 +1,61 @@
+name: Deploy to Hugging Face Spaces
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy-hf-space:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync repository to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE_ID" ]; then
+            echo "HF_TOKEN or HF_SPACE_ID secret is not configured yet. Skipping Hugging Face Spaces deploy."
+            exit 0
+          fi
+          python -m pip install --upgrade "huggingface_hub>=0.26.0"
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          space_id = os.environ["HF_SPACE_ID"].strip()
+          api.upload_folder(
+              folder_path=".",
+              repo_id=space_id,
+              repo_type="space",
+              commit_message=f"Sync GitHub commit {os.environ.get('GITHUB_SHA', '')[:7]}",
+              delete_patterns="*",
+              ignore_patterns=[
+                  ".git",
+                  ".git/**",
+                  ".github",
+                  ".github/**",
+                  ".venv",
+                  ".venv/**",
+                  ".env",
+                  ".env.*",
+                  "*.db",
+                  "*.sqlite3",
+                  "docs",
+                  "docs/**",
+                  "frontend/node_modules",
+                  "frontend/node_modules/**",
+                  "frontend/dist",
+                  "frontend/dist/**",
+                  "**/__pycache__",
+                  "**/__pycache__/**",
+                  ".pytest_cache",
+                  ".pytest_cache/**",
+              ],
+          )
+          print(f"Successfully synced to Hugging Face Space: https://huggingface.co/spaces/{space_id}")
+          EOF

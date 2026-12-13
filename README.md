@@ -1,3 +1,13 @@
+---
+title: LeaseLens
+emoji: 🏢
+colorFrom: green
+colorTo: gray
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # LeaseLens — CRE Lease Extraction & Audit Agent Harness
 
 LeaseLens is an AI-native Commercial Real Estate (CRE) lease analyzer built milestone-by-milestone to demonstrate production-grade agent harness engineering: strict schemas, grounded PDF citations, deterministic audit guardrails, automated model evaluations, an MCP server, and a live web UI.
@@ -29,7 +39,7 @@ uv run lease-lens-web
 
 - **Docker:** `docker build -t lease-lens .` then `docker run -p 8000:8000 -e LLM_PROVIDER=gemini -e GEMINI_API_KEY=... lease-lens`
 - **CI/CD (`.github/workflows/ci.yml`):** Automatically runs `pytest`, `evals/run_eval.py`, `pip-audit` (Python dependency CVEs), and `Trivy` (Docker image vulnerability scan).
-- **Free Cloud Deploy (Render / Azure):** Connect your GitHub repo as a **Docker Web Service** on Render (or Azure Container Apps), set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` as environment variables, and publish your live URL.
+- **Free Cloud Deploy (Hugging Face Spaces — 16 GB RAM Free):** Auto-deploys from `main` via [`.github/workflows/deploy-hf.yml`](.github/workflows/deploy-hf.yml) using `sdk: docker` on port `8000` (set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in Space Settings).
 
 ## MCP Server & AI-Native Skills
 
