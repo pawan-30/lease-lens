@@ -281,6 +281,11 @@ def _mock_response(file_name: str, user_prompt: str, model: str | None) -> LLMRe
     )
 
 
+def _detect_image_mime(b64: str) -> str:
+    """Detect whether a base64 image payload is JPEG or PNG."""
+    return "image/jpeg" if b64.startswith("/9j/") else "image/png"
+
+
 def call_llm_json(
     system_prompt: str,
     user_prompt: str,
@@ -303,10 +308,11 @@ def call_llm_json(
         if image_b64_list:
             parts: list[dict[str, Any]] = [{"type": "text", "text": user_prompt}]
             for b64 in image_b64_list:
+                mime = _detect_image_mime(b64)
                 parts.append(
                     {
                         "type": "image_url",
-                        "image_url": {"url": f"data:image/png;base64,{b64}"},
+                        "image_url": {"url": f"data:{mime};base64,{b64}"},
                     }
                 )
             user_content = parts
@@ -357,7 +363,7 @@ def call_llm_json(
                     "type": "image",
                     "source": {
                         "type": "base64",
-                        "media_type": "image/png",
+                        "media_type": _detect_image_mime(b64),
                         "data": b64,
                     },
                 }

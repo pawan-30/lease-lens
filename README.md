@@ -39,6 +39,7 @@ uv run lease-lens-web
 
 - **Docker:** `docker build -t lease-lens .` then `docker run -p 8000:8000 -e LLM_PROVIDER=gemini -e GEMINI_API_KEY=... lease-lens`
 - **CI/CD (`.github/workflows/ci.yml`):** Automatically runs `pytest`, `evals/run_eval.py`, `pip-audit` (Python dependency CVEs), and `Trivy` (Docker image vulnerability scan).
+- **Azure Container Apps (Bicep + GitHub Actions):** Infrastructure-as-Code in [`infra/main.bicep`](infra/main.bicep) + automated CI/CD deploy in [`.github/workflows/deploy-azure.yml`](.github/workflows/deploy-azure.yml) (ACR + Log Analytics + 2 GiB Container App).
 - **Free Cloud Deploy (Hugging Face Spaces — 16 GB RAM Free):** Auto-deploys from `main` via [`.github/workflows/deploy-hf.yml`](.github/workflows/deploy-hf.yml) using `sdk: docker` on port `8000` (set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in Space Settings).
 
 ## MCP Server & AI-Native Skills

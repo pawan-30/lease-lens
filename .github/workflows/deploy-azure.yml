@@ -1,0 +1,97 @@
+name: Deploy to Azure Container Apps (Bicep)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+env:
+  AZURE_RG: rg-leaselens
+  AZURE_LOCATION: centralindia
+
+jobs:
+  deploy-azure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Azure credentials
+        id: check
+        env:
+          AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
+        run: |
+          if [ -z "$AZURE_CREDENTIALS" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "AZURE_CREDENTIALS secret not configured yet. Skipping Azure deployment."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        if: steps.check.outputs.configured == 'true'
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Ensure Resource Group exists
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          az group create --name "$AZURE_RG" --location "$AZURE_LOCATION" --output none
+
+      - name: Pass 1 - Provision ACR & Container Apps Environment (Bicep)
+        if: steps.check.outputs.configured == 'true'
+        id: infra
+        run: |
+          outputs=$(az deployment group create \
+            --resource-group "$AZURE_RG" \
+            --template-file infra/main.bicep \
+            --parameters environmentName=prod deployApp=false \
+            --query "properties.outputs" -o json)
+          echo "acr_name=$(echo "$outputs" | jq -r '.acrName.value')" >> "$GITHUB_OUTPUT"
+          echo "acr_server=$(echo "$outputs" | jq -r '.acrLoginServer.value')" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push Docker image to ACR
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          az acr login --name "${{ steps.infra.outputs.acr_name }}"
+          IMAGE="${{ steps.infra.outputs.acr_server }}/lease-lens:${{ github.sha }}"
+          LATEST="${{ steps.infra.outputs.acr_server }}/lease-lens:latest"
+          docker build -t "$IMAGE" -t "$LATEST" .
+          docker push "$IMAGE"
+          docker push "$LATEST"
+
+      - name: Pass 2 - Deploy Container App with Bicep
+        if: steps.check.outputs.configured == 'true'
+        id: deploy
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          IMAGE="${{ steps.infra.outputs.acr_server }}/lease-lens:${{ github.sha }}"
+          python - <<EOF
+          import json, os
+          params = {
+              "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+              "contentVersion": "1.0.0.0",
+              "parameters": {
+                  "environmentName": {"value": "prod"},
+                  "deployApp": {"value": True},
+                  "containerImage": {"value": "${IMAGE}"},
+                  "llmProvider": {"value": "gemini"},
+                  "geminiApiKey": {"value": os.environ.get("GEMINI_API_KEY", "").strip()},
+              },
+          }
+          with open("/tmp/azure_params.json", "w", encoding="utf-8") as f:
+              json.dump(params, f)
+          EOF
+          app_url=$(az deployment group create \
+            --resource-group "$AZURE_RG" \
+            --template-file infra/main.bicep \
+            --parameters "@/tmp/azure_params.json" \
+            --query "properties.outputs.appUrl.value" -o tsv)
+          rm -f /tmp/azure_params.json
+          echo "url=$app_url" >> "$GITHUB_OUTPUT"
+          echo "### LeaseLens Live on Azure Container Apps" >> "$GITHUB_STEP_SUMMARY"
+          echo "URL: $app_url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed successfully to: $app_url"

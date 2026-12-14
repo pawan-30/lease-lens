@@ -359,6 +359,30 @@ function RiskGauge({ score, flags = [], needsHumanReview }) {
   );
 }
 
+async function parseApiResponse(res, fallbackMsg) {
+  const raw = await res.text();
+  let data = null;
+  if (raw && raw.trim()) {
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      data = null;
+    }
+  }
+  if (!res.ok) {
+    if (data && data.detail) {
+      throw new Error(data.detail);
+    }
+    throw new Error(
+      `Server timed out or was temporarily unavailable (HTTP ${res.status}). Please retry in a few seconds.`
+    );
+  }
+  if (!data) {
+    throw new Error(`${fallbackMsg}: Server returned an empty response.`);
+  }
+  return data;
+}
+
 export default function App() {
   const [tab, setTab] = useState("analyze");
   const [reportTab, setReportTab] = useState("overview");
@@ -430,8 +454,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sample_path: samplePath }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Analysis failed");
+      const data = await parseApiResponse(res, "Analysis failed");
       setRecord(data);
       setReportTab("overview");
       setCitationFilter("");
@@ -457,8 +480,7 @@ export default function App() {
         method: "POST",
         body: form,
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Upload failed");
+      const data = await parseApiResponse(res, "Upload failed");
       setRecord(data);
       setReportTab("overview");
       setCitationFilter("");
@@ -483,8 +505,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Agent query failed");
+      const data = await parseApiResponse(res, "Agent query failed");
       setChatHistory((prev) => [
         ...prev,
         {

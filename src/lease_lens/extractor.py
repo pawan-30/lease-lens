@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import ValidationError
 
 from lease_lens.llm_client import call_llm_json
-from lease_lens.pdf_loader import estimate_tokens, load_pdf, render_page_as_png_base64
+from lease_lens.pdf_loader import estimate_tokens, load_pdf, render_page_as_jpeg_base64
 from lease_lens.schemas import ExtractionMetrics, ExtractionResult, LeaseExtraction
 
 # Safety cap for prompt size so huge multi-page PDFs stay well inside model context windows.
@@ -77,7 +77,7 @@ def extract_lease(
     elif len(ocr_pages) == doc.page_count:
         input_mode = "vision"
         images = [
-            render_page_as_png_base64(pdf_path, page_num)
+            render_page_as_jpeg_base64(pdf_path, page_num)
             for page_num in range(1, doc.page_count + 1)
         ]
         base_prompt = (
@@ -88,7 +88,7 @@ def extract_lease(
     else:
         input_mode = "hybrid"
         images = [
-            render_page_as_png_base64(pdf_path, page_num) for page_num in ocr_pages
+            render_page_as_jpeg_base64(pdf_path, page_num) for page_num in ocr_pages
         ]
         bounded_md = _apply_token_budget(doc.full_markdown)
         base_prompt = (

@@ -108,3 +108,8 @@ def test_devops_and_ci_files_valid() -> None:
     assert "pytest" in ci_text
     assert "pip-audit" in ci_text
     assert "trivy" in ci_text.lower()
+
+    bicep = REPO_ROOT / "infra" / "main.bicep"
+    azure_yml = REPO_ROOT / ".github" / "workflows" / "deploy-azure.yml"
+    assert bicep.exists() and "Microsoft.App/containerApps" in bicep.read_text(encoding="utf-8")
+    assert azure_yml.exists() and "infra/main.bicep" in azure_yml.read_text(encoding="utf-8")

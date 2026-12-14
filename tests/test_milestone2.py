@@ -5,7 +5,11 @@ from pathlib import Path
 
 from lease_lens.extractor import extract_lease
 from lease_lens.llm_client import LLMResponse
-from lease_lens.pdf_loader import load_pdf, render_page_as_png_base64
+from lease_lens.pdf_loader import (
+    load_pdf,
+    render_page_as_jpeg_base64,
+    render_page_as_png_base64,
+)
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "data" / "sample_leases"
 
@@ -26,6 +30,11 @@ def test_scanned_pdf_triggers_needs_ocr_and_png_render() -> None:
     b64 = render_page_as_png_base64(pdf_path, page_number=1)
     raw = base64.b64decode(b64)
     assert raw.startswith(b"\x89PNG")
+
+    jpg_b64 = render_page_as_jpeg_base64(pdf_path, page_number=1)
+    jpg_raw = base64.b64decode(jpg_b64)
+    assert jpg_raw.startswith(b"\xff\xd8\xff")
+    assert len(jpg_raw) < len(raw)
 
 def test_extract_lease_mock_all_samples() -> None:
     cases = [

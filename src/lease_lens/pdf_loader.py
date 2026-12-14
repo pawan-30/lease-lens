@@ -86,6 +86,23 @@ def render_page_as_png_base64(
     return base64.b64encode(png_bytes).decode("utf-8")
 
 
+def render_page_as_jpeg_base64(
+    path: str | Path, page_number: int, dpi: int = 120, quality: int = 80
+) -> str:
+    """Render a 1-based PDF page as a compact base64 JPEG to minimize vision RAM/payload."""
+    pdf_path = _validate_pdf_path(path)
+    with pymupdf.open(pdf_path) as doc:
+        if page_number < 1 or page_number > len(doc):
+            raise ValueError(
+                f"page_number {page_number} out of range (1..{len(doc)}) for {pdf_path.name}"
+            )
+        pixmap = doc[page_number - 1].get_pixmap(
+            dpi=dpi, colorspace=pymupdf.csRGB, alpha=False
+        )
+        jpg_bytes = pixmap.tobytes("jpeg", jpg_quality=quality)
+    return base64.b64encode(jpg_bytes).decode("utf-8")
+
+
 def _main() -> None:
     if len(sys.argv) < 2:
         print("Usage: uv run python -m lease_lens.pdf_loader <path-to-pdf>")
