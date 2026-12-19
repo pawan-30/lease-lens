@@ -1,25 +1,6 @@
----
-title: LeaseLens
-emoji: 🏢
-colorFrom: green
-colorTo: gray
-sdk: docker
-app_port: 8000
-pinned: false
----
-
 # LeaseLens — CRE Lease Extraction & Audit Agent Harness
 
 LeaseLens is an AI-native Commercial Real Estate (CRE) lease analyzer built milestone-by-milestone to demonstrate production-grade agent harness engineering: strict schemas, grounded PDF citations, deterministic audit guardrails, automated model evaluations, an MCP server, and a live web UI.
-
-## Roadmap
-
-- **Milestone 1 (Complete):** Project scaffold (`uv`), synthetic CRE lease PDF generator (`pymupdf`), page-aware PDF loader, and strict `pydantic` v2 data contracts.
-- **Milestone 2 (Complete):** Multi-template & scanned sample PDFs, Markdown table extraction (`pymupdf4llm`), Vision PNG fallback, structured LLM extractor with retries, and token/cost telemetry.
-- **Milestone 3 (Complete):** Anti-hallucination nullable schema for real blank templates, deterministic Python audit guardrails (`auditor.py`), SQLite trace store (`trace_store.py`), and bounded tool-calling portfolio agent (`agent.py`).
-- **Milestone 4 (Complete):** Automated evaluation suite (`evals/golden_leases.json`, `evaluator.py`, `evals/run_eval.py`) benchmarking accuracy, latency, and cost across models.
-- **Milestone 5 (Complete):** Python `MCPServer` (`mcp` v2 SDK) over `stdio` + AI-native repo instructions (`AGENTS.md`, `CLAUDE.md`) and reusable skills (`.agents/skills/`).
-- **Milestone 6 (Complete):** FastAPI backend (`api.py`), executive React UI (`frontend/`), multi-stage `Dockerfile`, and GitHub Actions CI/CD (`pytest`, `pip-audit`, `Trivy`).
 
 ## Model Benchmark (6 Leases: Digital Tables, Vision Scans & Real 5p/27p Templates)
 
